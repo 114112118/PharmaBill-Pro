@@ -1,0 +1,19 @@
+{
+  "id": "/",
+  "name": "PharmaBill Pro",
+  "short_name": "PharmaBill",
+  "description": "A professional pharmacy billing and inventory management system with Excel import and printable invoices.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "theme_color": "#0f766e",
+  "background_color": "#f8fafc",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

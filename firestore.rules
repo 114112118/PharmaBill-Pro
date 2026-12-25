@@ -1,0 +1,51 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global Safety Net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Helpers
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    // Rules for users document itself
+    match /users/{userId} {
+      allow read, write: if isSignedIn() && request.auth.uid == userId;
+    }
+
+    // Rules for inventory subcollection
+    match /users/{userId}/inventory/{medicineId} {
+      allow get: if isSignedIn() && request.auth.uid == userId && isValidId(medicineId);
+      allow list: if isSignedIn() && request.auth.uid == userId;
+      allow write: if isSignedIn() && request.auth.uid == userId && isValidId(medicineId);
+    }
+
+    // Rules for bills subcollection
+    match /users/{userId}/bills/{billId} {
+      allow get: if isSignedIn() && request.auth.uid == userId && isValidId(billId);
+      allow list: if isSignedIn() && request.auth.uid == userId;
+      allow write: if isSignedIn() && request.auth.uid == userId && isValidId(billId);
+    }
+
+    // Rules for adjustments subcollection
+    match /users/{userId}/adjustments/{adjustmentId} {
+      allow get: if isSignedIn() && request.auth.uid == userId && isValidId(adjustmentId);
+      allow list: if isSignedIn() && request.auth.uid == userId;
+      allow write: if isSignedIn() && request.auth.uid == userId && isValidId(adjustmentId);
+    }
+
+    // Rules for settings subcollection
+    match /users/{userId}/settings/{settingsId} {
+      allow get: if isSignedIn() && request.auth.uid == userId && isValidId(settingsId);
+      allow list: if isSignedIn() && request.auth.uid == userId;
+      allow write: if isSignedIn() && request.auth.uid == userId && isValidId(settingsId);
+    }
+  }
+}

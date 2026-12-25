@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">PharmaBill Pro</string>
+    <string name="title_activity_main">PharmaBill Pro</string>
+    <string name="package_name">com.pharmabill.pro</string>
+    <string name="custom_url_scheme">com.pharmabill.pro</string>
+</resources>

@@ -1,0 +1,98 @@
+{
+  "entities": {
+    "Medicine": {
+      "title": "Medicine",
+      "description": "A medicine in the pharmacy inventory",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "unitPrice": { "type": "number" },
+        "boxPrice": { "type": "number" },
+        "costPrice": { "type": "number" },
+        "stockQuantity": { "type": "number" },
+        "expiryDate": { "type": "string" },
+        "lastUpdated": { "type": "number" }
+      },
+      "required": ["id", "name", "unitPrice", "boxPrice", "costPrice", "stockQuantity", "lastUpdated"]
+    },
+    "BillItem": {
+      "title": "BillItem",
+      "description": "An item in a bill",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "medicineId": { "type": "string" },
+        "name": { "type": "string" },
+        "priceType": { "type": "string", "enum": ["unit", "box"] },
+        "price": { "type": "number" },
+        "quantity": { "type": "number" },
+        "total": { "type": "number" }
+      },
+      "required": ["id", "medicineId", "name", "priceType", "price", "quantity", "total"]
+    },
+    "Bill": {
+      "title": "Bill",
+      "description": "A pharmacy bill/invoice",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "items": { "type": "array" },
+        "discount": { "type": "number" },
+        "discountType": { "type": "string", "enum": ["percentage", "flat"] },
+        "subtotal": { "type": "number" },
+        "totalAmount": { "type": "number" },
+        "customerName": { "type": "string" },
+        "date": { "type": "number" }
+      },
+      "required": ["id", "items", "discount", "discountType", "subtotal", "totalAmount", "date"]
+    },
+    "PharmacySettings": {
+      "title": "PharmacySettings",
+      "description": "The custom configurations of the pharmacy",
+      "type": "object",
+      "properties": {
+        "pharmacyName": { "type": "string" },
+        "address": { "type": "string" },
+        "phone": { "type": "string" },
+        "taxNumber": { "type": "string" },
+        "lowStockThreshold": { "type": "number" }
+      },
+      "required": ["pharmacyName"]
+    },
+    "StockAdjustment": {
+      "title": "StockAdjustment",
+      "description": "An entry tracking stock level changes",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "medicineId": { "type": "string" },
+        "medicineName": { "type": "string" },
+        "oldQuantity": { "type": "number" },
+        "newQuantity": { "type": "number" },
+        "type": { "type": "string", "enum": ["Restock", "Damage", "Correction", "Other"] },
+        "notes": { "type": "string" },
+        "timestamp": { "type": "number" }
+      },
+      "required": ["id", "medicineId", "medicineName", "oldQuantity", "newQuantity", "type", "timestamp"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/inventory/{medicineId}": {
+      "schema": "Medicine",
+      "description": "Saves matching inventory items belonging to a particular user"
+    },
+    "/users/{userId}/bills/{billId}": {
+      "schema": "Bill",
+      "description": "Saves all bill/invoice copies processed by a particular user"
+    },
+    "/users/{userId}/adjustments/{adjustmentId}": {
+      "schema": "StockAdjustment",
+      "description": "Saves stock adjustments generated under a particular logged-in account"
+    },
+    "/users/{userId}/settings/{settingsId}": {
+      "schema": "PharmacySettings",
+      "description": "Saves the pharmacy-wide metadata and dynamic notification settings for a user"
+    }
+  }
+}

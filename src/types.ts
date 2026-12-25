@@ -8,6 +8,9 @@ export interface Medicine {
   name: string;
   unitPrice: number;
   boxPrice: number;
+  costPrice: number;
+  stockQuantity: number;
+  expiryDate?: string;
   lastUpdated: number;
 }
 
@@ -37,4 +40,17 @@ export interface PharmacySettings {
   address?: string;
   phone?: string;
   taxNumber?: string;
+  lowStockThreshold?: number;
 }
+
+export interface StockAdjustment {
+  id: string;
+  medicineId: string;
+  medicineName: string;
+  oldQuantity: number;
+  newQuantity: number;
+  type: 'Restock' | 'Damage' | 'Correction' | 'Other';
+  notes?: string;
+  timestamp: number;
+}
+
